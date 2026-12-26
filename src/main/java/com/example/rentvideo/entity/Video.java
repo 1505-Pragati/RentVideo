@@ -1,0 +1,51 @@
+package com.example.rentvideo.entity;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "videos")
+public class Video {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
+    private String title;
+
+    @Column(nullable = false)
+    private String director;
+
+    @Column(nullable = false)
+    private String genre;
+
+    @Column(nullable = false)
+    private boolean available;
+
+    protected Video() {
+    }
+
+    public Video(String title, String director, String genre, boolean available) {
+        this.title = title;
+        this.director = director;
+        this.genre = genre;
+        this.available = available;
+    }
+
+    public Long getId() { return id; }
+    public String getTitle() { return title; }
+    public String getDirector() { return director; }
+    public String getGenre() { return genre; }
+    public boolean isAvailable() { return available; }
+
+    public void update(String title, String director, String genre, boolean available) {
+        this.title = title;
+        this.director = director;
+        this.genre = genre;
+        this.available = available;
+    }
+}
